@@ -1,6 +1,6 @@
 const createLookup = require("./lookup.js");
 
-test.todo("creates a country currency code lookup for multiple codes");
+//test.todo("creates a country currency code lookup for multiple codes");
 
 /*
 
@@ -33,3 +33,24 @@ It should return:
    'CA': 'CAD'
  }
 */
+test("when given an empty array,returns an empty object",()=>{
+  expect(createLookup([])).toEqual({})
+});
+test("when given a one-country-currency array,returns one-country-currency object",()=>{
+  expect(createLookup(['US','USD'])).toEqual({'US': 'USD'})
+});
+test("when given a multiple-country-currency array,returns multiple-country-currency object",()=>{
+  expect(createLookup([['US','USD'],['CA','CAD'],['UK','GBP']])).toEqual({'US': 'USD','CA': 'CAD','UK':'GBP'})
+});
+test("when given a non-array input,returns error",()=> {
+  expect(createLookup({'US':"USD"})).toEqual('error')
+});
+test("when given wrong subarray length,returns 'error'",()=> {
+  expect(createLookup([['US']])).toEqual('error');
+  expect(createLookup([['US','USD','extra']])).toEqual('error');
+ });
+test("when given invalid subarray value,returns 'error'",()=> {
+  expect(createLookup([['', 'USD']])).toEqual('error');
+  expect(createLookup([['US', 1]])).toEqual('error');
+ });
+
