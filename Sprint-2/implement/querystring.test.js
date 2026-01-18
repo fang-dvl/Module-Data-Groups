@@ -7,6 +7,23 @@ const parseQueryString = require("./querystring.js")
 
 test("parses querystring values containing =", () => {
   expect(parseQueryString("equation=x=y+1")).toEqual({
-    "equation": "x=y+1",
-  });
+    "equation": "x=y+1"});
 });
+test("returns empty object for empty querystring", () => {
+  expect(parseQueryString("")).toEqual({});
+});
+test("parses multiple key-value pairs", () => {
+  expect(parseQueryString("a=1&b=2&c=3")).toEqual({ a: "1", b: "2", c: "3" });
+});
+test("parses single key-value pair", () => {
+  expect(parseQueryString("name=Tom")).toEqual({ name: "Tom" });
+});
+test("handles empty key or value", () => {
+  expect(parseQueryString("a=&=b")).toEqual({ a: "", "": "b" });
+});
+test("handle string starts with '?",()=> {
+  expect(parseQueryString("?a=1&b=2")).toEqual({ a: "1", b: "2" });
+});
+
+
+
