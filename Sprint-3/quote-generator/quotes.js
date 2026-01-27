@@ -491,3 +491,13 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+let randomChoice=pickFromArray(quotes);
+const quote = document.querySelector("#quote");
+const author = document.querySelector("#author");
+const button = document.querySelector("button");
+quote.textContent=`"${randomChoice.quote}`;
+author.textContent=`-${randomChoice.author}`;
+button.addEventListener("click",() => {
+  const newChoice=pickFromArray(quotes);
+  quote.textContent=`"${newChoice.quote}"`;
+  author.textContent=`--${newChoice.author}`;});

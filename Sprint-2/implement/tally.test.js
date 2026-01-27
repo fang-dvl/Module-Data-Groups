@@ -19,16 +19,20 @@ const tally = require("./tally.js");
 // Given a function called tally
 // When passed an array of items
 // Then it should return an object containing the count for each unique item
-
+test("Given an array with duplicate items,returns counts for each unique item",()=>{
+  expect(tally(['abc', 'a', 'b', 'c'])).toEqual({ abc : 1, 'a':1, b: 1, c: 1 }) });
 // Given an empty array
 // When passed to tally
 // Then it should return an empty object
-test.todo("tally on an empty array returns an empty object");
-
+test("when given an empty array,returns an empty object",()=>{
+  expect(tally([])).toEqual({}) });
 // Given an array with duplicate items
 // When passed to tally
 // Then it should return counts for each unique item
-
+test("Given an array with duplicate items,returns counts for each unique item",()=>{
+  expect(tally(['a', 'a', 'b', 'c','b'])).toEqual({ a : 2, b: 2, c: 1 }) });
 // Given an invalid input like a string
 // When passed to tally
 // Then it should throw an error
+test("an invalid input like a string,returns an error",()=>{
+  expect(tally('aabc')).toEqual('error') });

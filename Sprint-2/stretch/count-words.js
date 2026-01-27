@@ -26,3 +26,25 @@
 
 3. Order the results to find out which word is the most common in the input
 */
+function countWords(strInput) {
+if (strInput==='') {return {}}
+else {
+  const cleanStr = strInput.replace(/[.,!?]/g, " ");
+  const lowerStr=cleanStr.toLowerCase()
+  const arrInput=lowerStr.split(" ");
+
+  let countObj={};
+  let maxCount= 0;
+  let mostCommonWord="";
+  for (const key of arrInput) {
+    let count=arrInput.filter(item=>item===key).length;
+    countObj[key]=count
+    if (maxCount<count) {
+      maxCount=count; 
+      mostCommonWord=key; }
+  }
+  console.log(countObj);
+  console.log(`the most common word is "${mostCommonWord}"`);
+} }
+ 
+countWords("You and me?and you");

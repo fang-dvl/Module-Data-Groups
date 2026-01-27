@@ -1,1 +1,16 @@
 /** Write your CSS in here **/
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+button {
+    margin-top: 5px;
+    padding: 30px 10px;
+    font-size: 1rem;
+}
+img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+}

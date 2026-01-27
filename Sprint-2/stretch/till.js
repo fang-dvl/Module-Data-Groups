@@ -8,7 +8,8 @@ function totalTill(till) {
   let total = 0;
 
   for (const [coin, quantity] of Object.entries(till)) {
-    total += coin * quantity;
+    let coinNum=coin.split("p")[0];
+    total += coinNum * quantity;
   }
 
   return `£${total / 100}`;
@@ -20,12 +21,13 @@ const till = {
   "50p": 4,
   "20p": 10,
 };
-const totalAmount = totalTill(till);
+console.assert(totalTill(till)==='£4.4', "current output is not '£4.4'");
+
 
 // a) What is the target output when totalTill is called with the till object
-
+//£4.4
 // b) Why do we need to use Object.entries inside the for...of loop in this function?
-
+//to get the each pair of the till object.
 // c) What does coin * quantity evaluate to inside the for...of loop?
-
+//evaluate to the multiply of each pair in the till object.
 // d) Write a test for this function to check it works and then fix the implementation of totalTill
